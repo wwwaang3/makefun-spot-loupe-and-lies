@@ -1,0 +1,53 @@
+/* Loupe & Lies — Museum Atelier Styling (Zero external assets, zero inline SVG) */
+:root {
+  --bg-velvet: #14100d;
+  --bg-vignette: #231a13;
+  --brass-light: #f0cf85;
+  --brass-mid: #c5953c;
+  --ivory: #f6eedc;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, var(--bg-vignette) 0%, var(--bg-velvet) 82%);
+  color: var(--ivory);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#atelier {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Accessible screen-reader announcement region */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

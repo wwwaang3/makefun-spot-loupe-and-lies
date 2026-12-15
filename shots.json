@@ -1,0 +1,6 @@
+[
+  { "name": "01-cover-watchmaker-loupe.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "02-conservatory-streak-hint.jpg", "query": "?shot=hint&seed=1" },
+  { "name": "03-apothecary-master-miss.jpg", "query": "?shot=master&seed=1" },
+  { "name": "04-case-solved-gallery.jpg", "query": "?shot=solved&seed=1" }
+]
