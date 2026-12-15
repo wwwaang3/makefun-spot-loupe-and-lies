@@ -109,21 +109,41 @@ export function drawTopHudAndBottomJournal(ctx, layout, state, room, animTime) {
   btn(1240, 8, 30, 30, state.soundEnabled ? '#241a13' : '#1b1410', state.soundEnabled ? '#c89b44' : '#6c573a', 'toggleSound');
   label(ctx, state.soundEnabled ? '♪' : '×', 1255, 23.5, 'bold 13px system-ui, sans-serif', state.soundEnabled ? '#f6df9d' : '#7b6852');
 
-  // Bottom Evidence Journal Strip (680..720)
+  // Bottom Evidence Journal Strip (680..720) — zero-truncation dynamic chip sizing
   ctx.fillStyle = '#1b130e'; ctx.fillRect(0, 680, 1280, 40);
   ctx.fillStyle = '#9c7732'; ctx.fillRect(0, 680, 1280, 1.4);
   label(ctx, 'EVIDENCE:', 14, 700.5, 'bold 10.5px Georgia, serif', '#d9b56c', 'left');
 
-  const chipW = Math.floor(886 / total) - 5;
+  const availW = 890, gap = 4, usableW = availW - gap * (total - 1);
+  ctx.font = 'bold 9.5px system-ui, sans-serif';
+  const unfoundW = total > 9 ? 36 : 44;
+  const slots = [];
+  let fixedSum = 0, reqFoundSum = 0;
   for (let i = 0; i < total; i++) {
-    const cx = 86 + i * (chipW + 5), e = state.foundList[i];
+    const e = state.foundList[i];
     if (e) {
-      btn(cx, 687, chipW, 26, '#3a2216', '#e5b858', null);
-      label(ctx, truncateLabel(ctx, `#${e.num} ${e.title}`, chipW - 10), cx + 6, 700.5, 'bold 9.5px system-ui, sans-serif', '#ffe59c', 'left');
+      const txt = `#${e.num} ${e.badge || e.title}`;
+      const need = Math.ceil(ctx.measureText(txt).width) + 14;
+      slots.push({ e, txt, need });
+      reqFoundSum += need;
     } else {
-      btn(cx, 687, chipW, 26, '#211812', 'rgba(180,140,72,0.35)', null);
-      label(ctx, `#${i + 1} · ?`, cx + chipW * 0.5, 700.5, 'bold 9.5px system-ui, sans-serif', 'rgba(220,196,152,0.45)');
+      slots.push({ e: null, txt: `#${i + 1} · ?`, need: unfoundW });
+      fixedSum += unfoundW;
     }
+  }
+  const foundBudget = Math.max(80, usableW - fixedSum);
+  const scaleFound = reqFoundSum > foundBudget ? foundBudget / reqFoundSum : 1;
+  let cx = 84;
+  for (const s of slots) {
+    const w = s.e ? Math.floor(s.need * scaleFound) : s.need;
+    if (s.e) {
+      btn(cx, 687, w, 26, '#3a2216', '#e5b858', null);
+      label(ctx, truncateLabel(ctx, s.txt, w - 8), cx + w * 0.5, 700.5, 'bold 9.5px system-ui, sans-serif', '#ffe59c');
+    } else {
+      btn(cx, 687, w, 26, '#211812', 'rgba(180,140,72,0.35)', null);
+      label(ctx, s.txt, cx + w * 0.5, 700.5, 'bold 9.5px system-ui, sans-serif', 'rgba(220,196,152,0.45)');
+    }
+    cx += w + gap;
   }
 
   btn(982, 687, 98, 26, '#2f2014', '#d8a646', 'toggleArchive');
@@ -145,9 +165,11 @@ export function drawTopHudAndBottomJournal(ctx, layout, state, room, animTime) {
 }
 
 function drawCaseSolvedRightCard(ctx, state, room, btn) {
+  ctx.fillStyle = 'rgba(10, 13, 20, 0.58)';
+  ctx.fillRect(660, 67, 600, 590);
   const x = 676, y = 84, w = 568, h = 556;
-  pill(ctx, x, y, w, h, 14, 'rgba(22, 14, 10, 0.95)', '#e7be62', 3);
-  pill(ctx, x + 7, y + 7, w - 14, h - 14, 10, null, '#6c491e', 1.4);
+  pill(ctx, x, y, w, h, 14, 'rgba(14, 18, 28, 0.96)', '#e7be62', 3);
+  pill(ctx, x + 7, y + 7, w - 14, h - 14, 10, null, '#6c5024', 1.4);
 
   label(ctx, '★'.repeat(state.starsEarned) + '☆'.repeat(3 - state.starsEarned), x + w * 0.5, y + 40, 'bold 26px Georgia, serif', '#ffd55c');
   const tier = state.starsEarned === 3 ? '3-STAR MASTER CURATOR' : state.starsEarned === 2 ? '2-STAR ARCHIVIST' : 'CASE CLEARED';

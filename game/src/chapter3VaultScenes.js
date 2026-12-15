@@ -130,6 +130,9 @@ export function drawAlchemistsApothecary(ctx, isForgery, seed) {
   const lie = (idx) => resolveLieFlag(isForgery, seed, 9, idx);
   paintSunlitRoomBackdrop(ctx, { wallTop: '#33283c', wallBot: '#1d1624', wood: '#5d3b24' }, seed);
   dot(ctx, 316, 106, 72, 'rgba(22, 18, 28, 0.65)', '#574e63', 5);
+  for (let a = Math.PI; a <= Math.PI * 2; a += Math.PI / 6) {
+    line(ctx, 316 + Math.cos(a) * 62, 106 + Math.sin(a) * 62, 316 + Math.cos(a) * 74, 106 + Math.sin(a) * 74, '#241e2e', 2.2);
+  }
   paintArchWindow(ctx, 316, 44, 124, 160, '#2a4d6e', '#76c89a', 2, 2);
 
   // 9. Stained-Glass Alcove Moon & Sun (316, 128)
@@ -140,24 +143,25 @@ export function drawAlchemistsApothecary(ctx, isForgery, seed) {
     ctx.beginPath(); ctx.arc(316, 154, 12, 0.4, Math.PI * 1.6); ctx.fill();
   }
 
-  // 0. Herb Drawer Cabinet (122, 178)
+  // 0. Herb Drawer Cabinet (122, 178) — crisp centered brass nameplate fit
   {
     const x = 122, f = lie(0);
     paintShelvingUnit(ctx, 36, 78, 164, 210, 3, '#4c2f1a');
     for (let r = 0; r < 3; r++) {
       const dy = 104 + r * 58;
       pill(ctx, 48, dy, 140, 44, 4, '#6f4428', '#3c2110', 1.5);
-      pill(ctx, x - 44, dy + 11, 88, 18, 2, '#e5bd62', '#825e1c', 1);
-      if (r === 1) label(ctx, f ? 'MANDRAKE' : 'BELLADONNA', x, dy + 20.5, 'bold 8.5px Georgia, serif', '#241810');
+      pill(ctx, x - 37, dy + 13, 74, 16, 2, '#e5bd62', '#825e1c', 1);
+      if (r === 1) label(ctx, f ? 'MANDRAKE' : 'BELLADONNA', x, dy + 21.2, 'bold 7.2px system-ui, sans-serif', '#241810');
     }
   }
 
-  // 6. Dried Lavender Bundles (228, 108)
+  // 6. Dried Lavender Bundles (228, 122)
   {
     const f = lie(6);
-    for (const bx of (f ? [200, 218, 236, 254] : [204, 228, 252])) {
-      oval(ctx, bx, 114, 7, 20, 0, '#7c56a8');
-      line(ctx, bx, 86, bx, 100, '#3b683b', 2);
+    line(ctx, 196, 98, 260, 98, '#5c3b20', 3.5);
+    for (const bx of (f ? [202, 219, 236, 253] : [206, 228, 250])) {
+      oval(ctx, bx, 126, 6.5, 18, 0, '#7c56a8');
+      line(ctx, bx, 98, bx, 112, '#3b683b', 2);
     }
   }
 
@@ -165,6 +169,7 @@ export function drawAlchemistsApothecary(ctx, isForgery, seed) {
   {
     const f = lie(2);
     paintOakSurface(ctx, 398, 168, 152, 12, '#694326', '#382212');
+    ctx.fillStyle = '#472a16'; ctx.fillRect(410, 180, 10, 16); ctx.fillRect(528, 180, 10, 16);
     paintPotionBottle(ctx, 424, 168, 26, 48, '#46c89a', 'round', 0.72);
     paintPotionBottle(ctx, 472, 168, 28, 52, f ? '#f2a83b' : '#d83b4c', 'triangle', 0.7);
     paintPotionBottle(ctx, 518, 168, 24, 44, f ? '#d83b4c' : '#f2a83b', 'square', 0.65);

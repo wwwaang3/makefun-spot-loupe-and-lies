@@ -28,6 +28,8 @@ export function drawWatchmakersBench(ctx, isForgery, seed) {
   paintOakSurface(ctx, 0, 326, ART_W, 264, '#8b5932', '#472a15');
   paintContactShadow(ctx, 300, 396, 130, 62, 0.35);
   pill(ctx, 198, 344, 204, 108, 10, '#244b38', '#d7ad56', 2.4);
+  pill(ctx, 205, 351, 190, 94, 7, null, 'rgba(245, 224, 162, 0.36)', 1.2);
+  for (const [rx, ry] of [[208, 354], [392, 354], [208, 442], [392, 442]]) dot(ctx, rx, ry, 2.5, '#e8be66');
 
   // 1. Wall Regulator Clock (150, 122)
   {
@@ -82,6 +84,9 @@ export function drawWatchmakersBench(ctx, isForgery, seed) {
     ctx.fillStyle = '#d7c194';
     ctx.fillRect(x - 62, y - 42, 12, 84);
     ctx.strokeRect(x - 62, y - 42, 12, 84);
+    line(ctx, x - 44, y - 34, x + 50, y - 34, 'rgba(45, 78, 120, 0.35)', 1);
+    line(ctx, x - 44, y + 34, x + 20, y + 34, 'rgba(45, 78, 120, 0.35)', 1);
+    for (let t = -36; t <= 40; t += 10) line(ctx, x + t, y - 36, x + t, y - 32, 'rgba(45, 78, 120, 0.4)', 1);
     for (const r of (f ? [14, 28] : [11, 21, 31])) dot(ctx, x + 4, y, r, null, '#2d4e78', 1.6);
     paintWaxSeal(ctx, x + 40, y + 24, 10, '#a82a2a', f ? 'star' : 'crown');
   }
@@ -175,8 +180,12 @@ export function drawBotanicalConservatory(ctx, isForgery, seed) {
     for (let c = 0; c < 10; c++) {
       ctx.fillStyle = ((r + c) & 1) === 0 ? '#d8cfb8' : '#738577';
       ctx.fillRect(c * 60, 398 + r * 40, 60, 40);
+      ctx.strokeStyle = 'rgba(255, 250, 232, 0.14)'; ctx.lineWidth = 1;
+      ctx.strokeRect(c * 60 + 1, 399 + r * 40, 58, 38);
     }
   }
+  paintBotanicalFrond(ctx, 186, 36, 48, 2.2, '#347440', '#6db86a', 4);
+  paintBotanicalFrond(ctx, 412, 38, 48, 0.9, '#347440', '#6db86a', 4);
   paintOakSurface(ctx, 0, 390, ART_W, 14, '#7d6247', '#4a3625');
 
   // 0. Glasshouse Apex Stained Diamond (300, 106)

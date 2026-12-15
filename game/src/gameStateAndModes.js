@@ -59,7 +59,7 @@ export function createGameState(initialSeed = 1) {
     if (state.foundIds.has(diff.id)) return false;
     state.foundIds.add(diff.id);
     const num = state.foundList.length + 1;
-    state.foundList.push({ id: diff.id, num, title: diff.title, note: diff.note, sector: diff.sector, age: silent ? 1 : 0 });
+    state.foundList.push({ id: diff.id, num, title: diff.title, badge: diff.badge || diff.title, note: diff.note, sector: diff.sector, age: silent ? 1 : 0 });
     if (state.activeHint?.diffId === diff.id) state.activeHint = null;
     state.streak = (state.streakTimer > 0 || state.foundList.length > 1) ? Math.min(6, state.streak + 1) : 1;
     state.maxStreak = Math.max(state.maxStreak, state.streak);

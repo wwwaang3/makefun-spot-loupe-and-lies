@@ -84,7 +84,7 @@ function createSoftwareContext(w, h) {
     get strokeStyle() { return st.stroke; }, set strokeStyle(v) { st.stroke = v; },
     get lineWidth() { return st.lw; }, set lineWidth(v) { st.lw = v; },
     get globalAlpha() { return st.alpha; }, set globalAlpha(v) { st.alpha = v; },
-    set lineCap(_) {}, set font(_) {}, set textAlign(_) {}, set textBaseline(_) {},
+    set lineCap(_) {}, set font(_) {}, set textAlign(_) {}, set textBaseline(_) {}, setLineDash() {},
     save() { stack.push({ ...st, m: [...st.m] }); },
     restore() { if (stack.length) st = stack.pop(); },
     translate(tx, ty) { const [a, b, c, d, e, f] = st.m; st.m = [a, b, c, d, a * tx + c * ty + e, b * tx + d * ty + f]; },

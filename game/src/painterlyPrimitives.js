@@ -110,6 +110,9 @@ export function paintSunlitRoomBackdrop(ctx, palette, seedOffset = 0) {
   ctx.fillRect(0, railY, ART_W, 8);
   ctx.fillStyle = 'rgba(255, 240, 200, 0.18)';
   ctx.fillRect(0, railY, ART_W, 2);
+  ctx.strokeStyle = 'rgba(20, 12, 6, 0.24)';
+  ctx.lineWidth = 1.4;
+  for (let wx = 18; wx < ART_W - 40; wx += 96) ctx.strokeRect(wx, railY + 14, 78, 44);
 }
 
 export function paintSunbeams(ctx, originX, originY, spreadW, alpha = 0.14) {
@@ -156,6 +159,10 @@ export function paintOakSurface(ctx, x, y, w, h, topCol = '#8a5832', botCol = '#
   ctx.fillRect(x, y, w, 3);
   ctx.fillStyle = 'rgba(18, 10, 5, 0.45)';
   ctx.fillRect(x, y + h - 5, w, 5);
+  if (w > 220 && h > 40) {
+    oval(ctx, x + w * 0.14, y + h * 0.44, 14, 4, 0.1, null, 'rgba(30, 14, 5, 0.2)', 1.2);
+    oval(ctx, x + w * 0.84, y + h * 0.62, 18, 5, -0.08, null, 'rgba(30, 14, 5, 0.2)', 1.2);
+  }
 }
 
 export function paintShelvingUnit(ctx, x, y, w, h, shelves = 3, woodHex = '#5f3b22') {
@@ -186,6 +193,8 @@ export function paintArchWindow(ctx, cx, topY, w, h, skyTop = '#99c4d6', skyBot 
 
   oval(ctx, cx - w * 0.16, topY + h * 0.34, w * 0.22, 14, 0, 'rgba(255, 250, 234, 0.45)');
   oval(ctx, cx + w * 0.14, topY + h * 0.42, w * 0.25, 16, 0, 'rgba(255, 250, 234, 0.45)');
+  line(ctx, left + 14, topY + h * 0.62, left + 42, topY + h * 0.34, 'rgba(255, 255, 255, 0.22)', 4);
+  line(ctx, left + w - 42, topY + h * 0.54, left + w - 18, topY + h * 0.3, 'rgba(255, 255, 255, 0.18)', 3);
 
   for (let ix = 1; ix < panesX; ix++) line(ctx, left + (w * ix) / panesX, topY, left + (w * ix) / panesX, bot, '#3b2c22', 4);
   for (let iy = 1; iy < panesY; iy++) line(ctx, left, topY + (h * iy) / panesY, left + w, topY + (h * iy) / panesY, '#3b2c22', 4);
